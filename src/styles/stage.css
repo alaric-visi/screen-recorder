@@ -1,0 +1,282 @@
+/* The stage: notices, the empty state, the page or preview, and the frame drawn over it. */
+@layer components {
+  .notices {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-4) 0;
+  }
+
+  .notice {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 8px 10px 8px 14px;
+    border: 1px solid var(--accent-line);
+    border-radius: var(--radius-md);
+    background: var(--accent-soft);
+  }
+
+  .notice p {
+    flex: 1;
+  }
+
+  .notice-warning {
+    border-color: var(--warn-border);
+    background: var(--warn-bg);
+    color: var(--warn);
+  }
+
+  .notice-error {
+    border-color: var(--poor-border);
+    background: var(--poor-bg);
+    color: var(--poor);
+  }
+
+  /* --- Empty state ------------------------------------------------------------------ */
+  .empty {
+    display: flex;
+    flex-direction: column;
+    justify-content: safe center;
+    gap: var(--space-6);
+    width: min(680px, 100%);
+    height: 100%;
+    margin-inline: auto;
+    padding: var(--space-4);
+    overflow-y: auto;
+  }
+
+  .empty-title {
+    font-family: var(--font-display);
+    font-size: clamp(30px, 7cqi, var(--fs-3xl));
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+  }
+
+  .empty-steps {
+    border-bottom: 1px solid var(--border);
+    font-size: 16px;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .empty-steps li {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    padding: 13px 0;
+    border-top: 1px solid var(--border);
+    counter-increment: step;
+  }
+
+  .empty-steps li::before {
+    content: counter(step);
+    color: var(--accent-text);
+    font-family: var(--font-display);
+  }
+
+  .empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .empty-hint {
+    color: var(--text-muted);
+  }
+
+  .chip {
+    min-height: 36px;
+    padding: 6px 16px;
+    border: none;
+    border-radius: var(--radius-full);
+    background: var(--surface-2);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .chip:hover {
+    background: var(--action);
+    color: var(--on-action);
+  }
+
+  /* --- Page and preview --------------------------------------------------------------- */
+  .page-area,
+  .tab-area {
+    position: relative;
+    height: 100%;
+  }
+
+  /* Element Capture needs a stacking context, and an opaque background because captured frames
+     have no transparency. No rounded corners: they'd be recorded. */
+  .page-wrap {
+    position: absolute;
+    inset: 0;
+    isolation: isolate;
+    background: #fff;
+  }
+
+  .page-wrap iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .preview {
+    position: absolute;
+    background: #000;
+  }
+
+  .preview video {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* --- The frame -------------------------------------------------------------------- */
+  .selection-shade {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .selection-shade div {
+    position: absolute;
+    box-shadow: 0 0 0 9999px rgba(33, 32, 30, 0.42);
+  }
+
+  .selection-shield {
+    position: absolute;
+    inset: 0;
+  }
+
+  .selection {
+    position: absolute;
+    outline: 2px solid var(--surface-2);
+    pointer-events: none; /* clicks reach the page underneath */
+  }
+
+  .selection[data-interior] {
+    cursor: grab;
+    pointer-events: auto;
+    touch-action: none;
+  }
+
+  .selection[data-dragging="move"],
+  .selection[data-dragging="move"] .selection-tab {
+    cursor: grabbing;
+  }
+
+  .selection-edge,
+  .selection-handle {
+    position: absolute;
+    pointer-events: auto;
+    touch-action: none;
+  }
+
+  .selection-edge:is([data-mode="n"], [data-mode="s"]) {
+    inset-inline: 0;
+    height: 12px;
+  }
+
+  .selection-edge:is([data-mode="e"], [data-mode="w"]) {
+    inset-block: 0;
+    width: 12px;
+  }
+
+  .selection-edge[data-mode="n"] { top: -6px; }
+  .selection-edge[data-mode="s"] { bottom: -6px; }
+  .selection-edge[data-mode="e"] { right: -6px; }
+  .selection-edge[data-mode="w"] { left: -6px; }
+
+  .selection-handle {
+    left: 50%;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    padding: 0;
+    border: 2px solid var(--surface-2);
+    border-radius: 50%;
+    background: var(--action);
+    transform: translate(-50%, -50%);
+  }
+
+  .selection-handle:is([data-mode="n"], [data-mode="ne"], [data-mode="nw"]) { top: 0; }
+  .selection-handle:is([data-mode="s"], [data-mode="se"], [data-mode="sw"]) { top: 100%; }
+  .selection-handle:is([data-mode="w"], [data-mode="nw"], [data-mode="sw"]) { left: 0; }
+  .selection-handle:is([data-mode="e"], [data-mode="ne"], [data-mode="se"]) { left: 100%; }
+
+  :is([data-mode="n"], [data-mode="s"]) { cursor: ns-resize; }
+  :is([data-mode="e"], [data-mode="w"]) { cursor: ew-resize; }
+  :is([data-mode="nw"], [data-mode="se"]) { cursor: nwse-resize; }
+  :is([data-mode="ne"], [data-mode="sw"]) { cursor: nesw-resize; }
+  [data-mode="move"] { cursor: grabbing; }
+
+  .selection-tab {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 26px;
+    padding: 0 10px 0 7px;
+    border: none;
+    border-radius: var(--radius-full);
+    background: var(--surface-ink);
+    color: var(--text-inverse);
+    font-family: var(--font-display);
+    font-size: var(--fs-sm);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    cursor: grab;
+    pointer-events: auto;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .selection-tab[data-inside] {
+    top: 10px;
+    bottom: auto;
+    left: 10px;
+  }
+
+  .recording-outline {
+    position: absolute;
+    border: 2px solid var(--signal);
+    pointer-events: none;
+  }
+
+  .recording-outline[data-paused] {
+    border-style: dashed;
+  }
+
+  .countdown {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+  }
+
+  .countdown span {
+    display: grid;
+    place-items: center;
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    background: var(--surface-ink);
+    color: var(--text-inverse);
+    font-family: var(--font-display);
+    font-size: 72px;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    animation: count 1s var(--ease) both;
+  }
+
+  @keyframes count {
+    from { transform: scale(1.15); }
+  }
+}

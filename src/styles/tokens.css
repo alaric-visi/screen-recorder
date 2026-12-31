@@ -1,0 +1,89 @@
+/* Design tokens: the one place for colour, type, spacing, radii, shadows and motion.
+   Light only: a pale page, a grey stage behind the recording and white cards. Near-black is for actions,
+   brass marks what's selected, orange is a small signal and never carries text. Every text ink is at
+   least 4.5:1 on every surface; control borders are at least 3:1. */
+@layer tokens {
+  :root {
+    color-scheme: light;
+
+    /* Surfaces */
+    --surface-0: #ebeae7; /* the stage behind the recording */
+    --surface-1: #f6f5f3; /* page, header, settings */
+    --surface-2: #ffffff; /* cards, fields, dialogs */
+    --surface-ink: #21201e; /* the frame's label */
+    --fill-1: rgba(33, 32, 30, 0.035); /* quiet fill on any surface */
+    --fill-2: rgba(33, 32, 30, 0.085); /* its hover */
+
+    /* Lines */
+    --border: rgba(33, 32, 30, 0.16);
+    --border-light: rgba(33, 32, 30, 0.1);
+    --border-strong: rgba(33, 32, 30, 0.3);
+    --border-control: #85817a; /* 3:1 boundary for inputs and checkboxes */
+
+    /* Text */
+    --text: #21201e;
+    --text-muted: #55534f;
+    --text-dim: #66635d;
+    --text-inverse: #f6f5f3; /* on ink */
+
+    /* Action: near-black */
+    --action: #21201e;
+    --action-hover: #3d3b37;
+    --on-action: #ffffff;
+
+    /* Accent: brass marks the selected item; orange is a signal, for shapes only */
+    --accent-text: #76601f;
+    --accent-soft: #f1ece0;
+    --accent-line: #c9bb94;
+    --signal: #e8622c;
+    --focus: #21201e;
+
+    /* Status: always shown with a word as well */
+    --warn: #a1430c;
+    --warn-bg: #fdf0e8;
+    --warn-border: #ecbf9f;
+    --poor: #9b1c31;
+    --poor-bg: #fbecee;
+    --poor-border: #e0a9b1;
+
+    /* Type */
+    --font-sans: "Inter Variable", system-ui, sans-serif;
+    --font-display: "Host Grotesk Variable", var(--font-sans); /* headings, figures and controls */
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --fs-xs: 12px;
+    --fs-sm: 13px;
+    --fs-base: 14px;
+    --fs-md: 15px;
+    --fs-lg: 20px;
+    --fs-xl: 24px;
+    --fs-3xl: 48px;
+
+    /* Spacing */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+
+    /* Shape */
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 10px;
+    --radius-full: 999px;
+    --shadow-sm: 0 1px 2px rgba(33, 32, 30, 0.08);
+    --shadow-md: 0 1px 2px rgba(33, 32, 30, 0.04), 0 4px 14px rgba(33, 32, 30, 0.045);
+    --shadow-lg: 0 2px 6px rgba(33, 32, 30, 0.08), 0 16px 40px rgba(33, 32, 30, 0.16);
+
+    /* Motion */
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --dur-fast: 120ms;
+    --dur: 200ms;
+
+    /* Layout */
+    --header-h: 76px;
+    --settings-w: 340px;
+  }
+}

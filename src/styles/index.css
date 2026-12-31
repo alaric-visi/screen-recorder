@@ -1,0 +1,12 @@
+/* Layers run from general to specific; later layers win whatever their selectors' specificity, so
+   nothing needs !important. Vite inlines the imports into one stylesheet. */
+@layer tokens, base, layout, components, utilities;
+
+@import "@fontsource-variable/host-grotesk";
+@import "@fontsource-variable/inter";
+@import "./tokens.css";
+@import "./base.css";
+@import "./layout.css";
+@import "./controls.css";
+@import "./stage.css";
+@import "./dialogs.css";

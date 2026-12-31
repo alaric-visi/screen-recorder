@@ -1,10 +1,9 @@
 // Crops captured video frames off the main thread, so recording keeps going
 // when the recorder's tab is in the background (requestAnimationFrame stops there).
-// Started from capture.ts with:
-//   new Worker(new URL("./cropWorker.ts", import.meta.url), { type: "module" })
 
-import { drawCropped } from "./crop";
-import type { CapturedFrame, CropWorkerInbound, CropWorkerOutbound, CropRect, Size } from "./types";
+import { drawCropped } from "../core/geometry";
+import type { CropRect, Size } from "../core/types";
+import type { CapturedFrame, CropWorkerInbound, CropWorkerOutbound } from "./worker-protocol";
 
 // Typed loosely so this file compiles alongside the DOM lib, and because the
 // standard worker-only stream APIs may be missing from your TypeScript lib.

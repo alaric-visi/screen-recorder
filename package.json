@@ -3,20 +3,21 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "A privacy-first, browser-native screen and webpage recorder with interactive crop selection, aspect-ratio locking, output presets, and off-main-thread frame cropping.",
+  "description": "Record any part of a web page, tab or window in the browser, with sound, narration and a review step. Nothing is uploaded.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "typecheck": "tsc --noEmit"
   },
   "browserslist": [
     "defaults"
   ],
   "dependencies": {
-    "@fontsource-variable/geist": "^5.2.6",
-    "@fontsource-variable/jetbrains-mono": "^5.2.5",
-    "lucide-react": "^0.468.0",
+    "@fontsource-variable/host-grotesk": "^6.0.1",
+    "@fontsource-variable/inter": "^6.0.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
@@ -24,10 +25,9 @@
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
-    "autoprefixer": "^10.4.20",
-    "postcss": "^8.4.49",
-    "tailwindcss": "^3.4.15",
+    "jsdom": "^25.0.1",
     "typescript": "^5.7.2",
-    "vite": "^6.0.3"
+    "vite": "^6.0.3",
+    "vitest": "^2.1.9"
   }
 }
